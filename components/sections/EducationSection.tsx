@@ -42,7 +42,7 @@ export function EducationSection() {
           </div>
 
           <div className="mt-8">
-            <div className="mb-4 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
               <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               <span>Ejes técnicos de la formación</span>
             </div>

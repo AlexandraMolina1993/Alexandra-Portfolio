@@ -73,7 +73,7 @@ export function MobileNav({ items }: MobileNavProps) {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-menu"
         aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-surface text-ink-primary transition-colors hover:border-white/20 hover:bg-surface-hover"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-surface text-ink-primary transition-colors hover:border-white/20 hover:bg-surface-hover"
       >
         {isOpen ? (
           <X className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +96,7 @@ export function MobileNav({ items }: MobileNavProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-ink-primary"
+                className="inline-flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface hover:text-ink-primary"
               >
                 {item.label}
               </Link>

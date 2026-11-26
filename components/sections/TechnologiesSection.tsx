@@ -41,14 +41,14 @@ export function TechnologiesSection() {
             return (
               <article
                 key={category.id}
-                className={`flex flex-col justify-between rounded-xl border border-white/[0.08] bg-surface p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-surface-hover ${spanClass}`}
+                className={`flex min-w-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-surface p-6 transition-colors duration-200 hover:border-white/[0.16] hover:bg-surface-hover ${spanClass}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-canvas text-accent">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-mono text-xs text-ink-muted">
                       0{index + 1}
                     </span>
                   </div>

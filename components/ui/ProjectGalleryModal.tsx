@@ -218,9 +218,9 @@ export function ProjectGalleryModal({
         className="flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/[0.12] bg-surface shadow-2xl"
       >
         {/* Barra superior */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-4 py-3.5 sm:px-6">
+        <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-4 py-3 sm:px-6">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+            <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
               {projectName} · Captura {safeIndex + 1} de {total}
             </p>
             <h2
@@ -236,26 +236,26 @@ export function ProjectGalleryModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar galería de capturas"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-canvas text-ink-secondary transition-colors hover:border-white/25 hover:bg-surface-hover hover:text-ink-primary"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-canvas text-ink-secondary transition-colors hover:border-white/25 hover:bg-surface-hover hover:text-ink-primary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Visor principal con proporciones preservadas */}
-        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-canvas px-3 py-4 sm:px-14 sm:py-6">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-canvas px-3 py-3 sm:px-16 sm:py-6">
           {total > 1 ? (
             <button
               type="button"
               onClick={handlePrevious}
               aria-label="Ver captura anterior"
-              className="absolute left-2.5 z-10 hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-surface/90 text-ink-primary backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-hover sm:inline-flex"
+              className="absolute left-2.5 z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-surface/90 text-ink-primary backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-hover sm:inline-flex"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           ) : null}
 
-          <div className="flex max-h-[58dvh] w-full items-center justify-center overflow-hidden sm:max-h-[64dvh]">
+          <div className="flex max-h-[50dvh] w-full items-center justify-center overflow-hidden sm:max-h-[62dvh]">
             <Image
               key={currentScreenshot.src}
               src={currentScreenshot.src}
@@ -265,7 +265,7 @@ export function ProjectGalleryModal({
               quality={90}
               loading="eager"
               sizes="(max-width: 640px) 94vw, (max-width: 1200px) 84vw, 960px"
-              className="h-auto max-h-[58dvh] w-auto max-w-full rounded-md border border-white/[0.08] object-contain sm:max-h-[64dvh]"
+              className="h-auto max-h-[50dvh] w-auto max-w-full rounded-md border border-white/[0.08] object-contain sm:max-h-[62dvh]"
             />
           </div>
 
@@ -274,7 +274,7 @@ export function ProjectGalleryModal({
               type="button"
               onClick={handleNext}
               aria-label="Ver captura siguiente"
-              className="absolute right-2.5 z-10 hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-surface/90 text-ink-primary backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-hover sm:inline-flex"
+              className="absolute right-2.5 z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-surface/90 text-ink-primary backdrop-blur-sm transition-colors hover:border-accent/50 hover:bg-surface-hover sm:inline-flex"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -296,18 +296,18 @@ export function ProjectGalleryModal({
                 <button
                   type="button"
                   onClick={handlePrevious}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-canvas px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:border-white/25 hover:bg-surface-hover"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-canvas px-3.5 py-2.5 text-xs font-medium text-ink-primary transition-colors hover:border-white/25 hover:bg-surface-hover"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Anterior</span>
                 </button>
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-mono text-xs text-ink-muted">
                   {safeIndex + 1} / {total}
                 </span>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-canvas px-3 py-1.5 text-xs font-medium text-ink-primary transition-colors hover:border-white/25 hover:bg-surface-hover"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-canvas px-3.5 py-2.5 text-xs font-medium text-ink-primary transition-colors hover:border-white/25 hover:bg-surface-hover"
                 >
                   <span>Siguiente</span>
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -324,7 +324,7 @@ export function ProjectGalleryModal({
               {screenshots.map((shot, index) => {
                 const isActive = index === safeIndex;
                 return (
-                  <li key={shot.src} className="w-24 shrink-0 sm:w-28">
+                  <li key={shot.src} className="w-28 shrink-0">
                     <button
                       type="button"
                       onClick={() => onSelectIndex(index)}
@@ -345,7 +345,7 @@ export function ProjectGalleryModal({
                           className="object-contain p-0.5"
                         />
                       </div>
-                      <span className="block w-full truncate border-t border-white/[0.06] px-1.5 py-1 text-[10px] font-medium text-ink-secondary group-hover:text-ink-primary">
+                      <span className="block w-full truncate border-t border-white/[0.06] px-2 py-1 text-xs font-medium text-ink-secondary group-hover:text-ink-primary">
                         {shot.title}
                       </span>
                     </button>

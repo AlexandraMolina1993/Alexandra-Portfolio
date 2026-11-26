@@ -91,7 +91,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     <div className="flex min-h-dvh flex-col bg-canvas text-ink-primary">
       <Navbar />
 
-      <main id="contenido-principal" className="flex-1">
+      <main
+        id="contenido-principal"
+        tabIndex={-1}
+        className="flex-1 focus:outline-none"
+      >
         <CaseStudyHeader caseStudy={caseStudy} />
 
         <div className="py-12 sm:py-16 lg:py-20">

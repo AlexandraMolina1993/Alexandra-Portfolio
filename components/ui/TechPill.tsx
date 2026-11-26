@@ -16,11 +16,11 @@ export function TechPill({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium tracking-tight transition-colors duration-200 hover:border-white/[0.18] ${baseClasses}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-md border px-2.5 py-1 text-xs font-medium tracking-tight transition-colors duration-200 hover:border-white/[0.18] ${baseClasses}`}
     >
       <span>{label}</span>
       {context ? (
-        <span className="font-mono text-[11px] font-normal text-ink-muted">
+        <span className="font-mono text-xs font-normal text-ink-muted">
           · {context}
         </span>
       ) : null}

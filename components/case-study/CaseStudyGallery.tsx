@@ -50,7 +50,7 @@ export function CaseStudyGallery({
           <button
             type="button"
             onClick={(event) => handleOpen(0, event.currentTarget)}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-surface px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/12 bg-surface px-4 py-2.5 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover"
           >
             <Images className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>Abrir visor completo ({screenshots.length})</span>
@@ -78,7 +78,7 @@ export function CaseStudyGallery({
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
                   className="h-full w-full rounded-[4px] object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                 />
-                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-canvas/90 px-2.5 py-1 font-mono text-[11px] text-ink-primary backdrop-blur-sm transition-colors group-hover:border-accent/50 group-hover:text-white">
+                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-canvas/90 px-2.5 py-1 font-mono text-xs text-ink-primary backdrop-blur-sm transition-colors group-hover:border-accent/50 group-hover:text-white">
                   <Maximize2
                     className="h-3 w-3 text-accent"
                     aria-hidden="true"
@@ -92,7 +92,7 @@ export function CaseStudyGallery({
                   <p className="text-sm font-semibold text-ink-primary">
                     {shot.title}
                   </p>
-                  <span className="shrink-0 font-mono text-[10px] text-ink-muted">
+                  <span className="shrink-0 font-mono text-xs text-ink-muted">
                     {String(index + 1).padStart(2, "0")} /{" "}
                     {String(screenshots.length).padStart(2, "0")}
                   </span>

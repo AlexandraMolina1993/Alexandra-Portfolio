@@ -35,7 +35,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
 
         <div className="grid gap-4 md:grid-cols-3">
           <article className="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+            <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
               Qué es el proyecto
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -44,7 +44,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
           </article>
 
           <article className="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+            <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
               Problema abordado
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -53,7 +53,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
           </article>
 
           <article className="rounded-xl border border-accent/20 bg-surface-elevated/90 p-5 sm:p-6">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+            <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
               Solución propuesta
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-ink-primary/90">
@@ -98,7 +98,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            <h3 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
               Dificultades principales a resolver
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -224,7 +224,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
         <div className="space-y-6">
           <div className="grid gap-4 md:grid-cols-3">
             <article className="rounded-xl border border-white/[0.08] bg-surface p-5">
-              <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 Enfoque adoptado
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
@@ -233,7 +233,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             </article>
 
             <article className="rounded-xl border border-white/[0.08] bg-surface p-5">
-              <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 Funcionamiento general
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
@@ -242,7 +242,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             </article>
 
             <article className="rounded-xl border border-white/[0.08] bg-surface p-5">
-              <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 Valor de la propuesta
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
@@ -268,7 +268,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                   key={step.step}
                   className="rounded-lg border border-white/[0.07] bg-canvas/75 p-4"
                 >
-                  <span className="font-mono text-[11px] font-semibold text-accent">
+                  <span className="font-mono text-xs font-semibold text-accent">
                     Paso {step.step}
                   </span>
                   <h4 className="mt-1.5 text-sm font-semibold text-ink-primary">
@@ -347,7 +347,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
               className="rounded-xl border border-accent/20 bg-surface-elevated/80 p-5 sm:p-6"
             >
               <div className="max-w-3xl space-y-2">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+                <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                   {block.eyebrow}
                 </p>
                 <h3 className="text-lg font-semibold tracking-tight text-ink-primary">
@@ -369,7 +369,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                         {item.title}
                       </h4>
                       {item.tag ? (
-                        <span className="rounded border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[10px] text-accent">
+                        <span className="rounded border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
                           {item.tag}
                         </span>
                       ) : null}
@@ -409,14 +409,14 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
           {/* Diagrama visual por capas */}
           <figure className="bg-dots-subtle rounded-xl border border-white/[0.09] bg-canvas/90 p-5 sm:p-6">
             <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   Mapa arquitectónico verificado
                   <span className="sr-only"> de {caseStudy.shortName}</span>
                 </span>
               </span>
-              <span className="font-mono text-[11px] text-ink-muted">
+              <span className="font-mono text-xs text-ink-muted">
                 {caseStudy.architecture.layers.length} capas principales
               </span>
             </figcaption>
@@ -431,7 +431,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                       : "border-white/[0.08] bg-surface-elevated/90"
                   }`}
                 >
-                  <p className="font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
+                  <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                     {layer.tag}
                   </p>
                   <h3 className="mt-1.5 text-base font-semibold text-ink-primary">
@@ -462,7 +462,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
 
           {/* Conexiones entre componentes */}
           <div className="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            <h3 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
               Interacciones entre capas e integraciones
             </h3>
             <div className="mt-4 space-y-3">
@@ -478,7 +478,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                       aria-hidden="true"
                     />
                     <span>{conn.to}</span>
-                    <span className="rounded border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[10px] text-accent sm:ml-auto">
+                    <span className="rounded border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent sm:ml-auto">
                       {conn.mechanism}
                     </span>
                   </div>
@@ -490,7 +490,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             </div>
 
             <div className="mt-5 border-t border-white/[0.07] pt-4">
-              <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+              <h4 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                 Principios estructurales
               </h4>
               <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -536,7 +536,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                 <h3 className="inline-flex leading-none">
                   <TechPill label={tech.name} variant="default" />
                 </h3>
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-mono text-xs text-ink-muted">
                   {tech.category}
                 </span>
               </div>
@@ -634,7 +634,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             </div>
 
             <div className="mt-6 rounded-lg border border-accent/20 bg-accent/[0.06] p-4 sm:p-5">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 Aprendizaje de ingeniería
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-primary/95">
@@ -675,7 +675,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             >
               <div className="grid gap-4 md:grid-cols-3">
                 <div>
-                  <h3 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                  <h3 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                     Desafío técnico
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-primary">
@@ -684,7 +684,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                 </div>
 
                 <div className="border-t border-white/[0.07] pt-3.5 md:border-t-0 md:border-l md:pt-0 md:pl-4">
-                  <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+                  <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                     Solución implementada
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -693,7 +693,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
                 </div>
 
                 <div className="border-t border-white/[0.07] pt-3.5 md:border-t-0 md:border-l md:pt-0 md:pl-4">
-                  <h3 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+                  <h3 className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                     Aprendizaje
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">

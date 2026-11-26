@@ -9,7 +9,7 @@ export function Navbar() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group inline-flex min-w-0 shrink-0 items-center gap-3 rounded-md py-1"
+          className="group inline-flex min-h-11 min-w-0 shrink-0 items-center gap-3 rounded-md py-1.5"
         >
           <span
             aria-hidden="true"
@@ -21,7 +21,7 @@ export function Navbar() {
             <span className="truncate whitespace-nowrap text-sm font-semibold tracking-tight text-ink-primary">
               {SITE_IDENTITY.fullName}
             </span>
-            <span className="hidden truncate whitespace-nowrap font-mono text-[10px] tracking-wide text-ink-muted sm:inline">
+            <span className="hidden truncate whitespace-nowrap font-mono text-xs tracking-wide text-ink-muted sm:inline">
               {SITE_IDENTITY.presentation}
             </span>
           </span>

@@ -36,7 +36,7 @@ export function AboutSection() {
             ))}
 
             <div className="rounded-xl border border-white/[0.08] bg-surface p-5">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
                 Principio de diseño
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-primary/90">

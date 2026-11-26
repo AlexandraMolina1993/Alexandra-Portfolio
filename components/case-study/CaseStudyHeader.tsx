@@ -21,7 +21,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/#proyectos"
-              className="group inline-flex items-center gap-2 rounded-md border border-white/[0.09] bg-surface/90 px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover hover:text-ink-primary"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-md border border-white/[0.09] bg-surface/90 px-3.5 py-2.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/40 hover:bg-surface-hover hover:text-ink-primary"
             >
               <ArrowLeft
                 className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -61,7 +61,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                   href={caseStudy.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-ink-primary px-5 py-2.5 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-primary px-5 py-2.5 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
                 >
                   <Globe className="h-4 w-4" aria-hidden="true" />
                   <span>Abrir demo operativa</span>
@@ -76,7 +76,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                   href={caseStudy.repositoryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/14 bg-surface px-5 py-2.5 text-sm font-medium text-ink-primary transition-colors duration-200 hover:border-accent/50 hover:bg-surface-hover hover:text-white"
                 >
                   <FolderGit2
                     className="h-4 w-4 text-accent"
@@ -97,7 +97,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                 {caseStudy.screenshots.length > 0 ? (
                   <a
                     href="#galeria"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.09] bg-canvas/80 px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors duration-200 hover:border-white/25 hover:bg-surface-hover hover:text-ink-primary"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.09] bg-canvas/80 px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors duration-200 hover:border-white/25 hover:bg-surface-hover hover:text-ink-primary"
                   >
                     <Images
                       className="h-4 w-4 text-accent"
@@ -116,7 +116,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
             >
               <dl className="space-y-4 text-xs sm:text-sm">
                 <div className="space-y-1">
-                  <dt className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                  <dt className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                     Contexto de desarrollo
                   </dt>
                   <dd className="leading-relaxed text-ink-secondary">
@@ -125,7 +125,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                 </div>
 
                 <div className="border-t border-white/[0.07] pt-3.5">
-                  <dt className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                  <dt className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                     Autoría técnica
                   </dt>
                   <dd className="mt-1 font-medium text-ink-primary">
@@ -138,7 +138,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                 </div>
 
                 <div className="border-t border-white/[0.07] pt-3.5">
-                  <dt className="mb-2 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                  <dt className="mb-2 font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                     Stack tecnológico
                   </dt>
                   <dd className="flex flex-wrap gap-1.5">

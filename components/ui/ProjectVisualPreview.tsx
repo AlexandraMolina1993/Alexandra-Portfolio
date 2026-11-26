@@ -32,10 +32,10 @@ export function ProjectVisualPreview({
       {/* Captura principal representativa */}
       <div className="overflow-hidden rounded-lg border border-white/[0.09] bg-canvas">
         <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-surface/90 px-3.5 py-2">
-          <span className="truncate font-mono text-[11px] text-ink-secondary">
+          <span className="truncate font-mono text-xs text-ink-secondary">
             {primaryScreenshot.title}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-ink-muted">
             <Images className="h-3 w-3 text-accent" aria-hidden="true" />
             <span>
               {totalScreenshots}{" "}
@@ -60,7 +60,7 @@ export function ProjectVisualPreview({
             className="h-full w-full rounded-[4px] object-contain transition-transform duration-300 group-hover/preview:scale-[1.01]"
           />
 
-          <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-canvas/90 px-2.5 py-1 font-mono text-[11px] text-ink-primary backdrop-blur-sm transition-colors group-hover/preview:border-accent/50 group-hover/preview:text-white">
+          <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-canvas/90 px-2.5 py-1 font-mono text-xs text-ink-primary backdrop-blur-sm transition-colors group-hover/preview:border-accent/50 group-hover/preview:text-white">
             <Maximize2 className="h-3 w-3 text-accent" aria-hidden="true" />
             <span>Ampliar</span>
           </span>
@@ -73,7 +73,7 @@ export function ProjectVisualPreview({
           className={`grid gap-2 ${
             totalScreenshots === 4
               ? "grid-cols-2 sm:grid-cols-4"
-              : "grid-cols-3 sm:grid-cols-6"
+              : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
           }`}
         >
           {screenshots.map((screenshot, index) => (
@@ -92,11 +92,11 @@ export function ProjectVisualPreview({
                   alt=""
                   width={screenshot.width}
                   height={screenshot.height}
-                  sizes="(max-width: 640px) 33vw, 120px"
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 120px"
                   className="h-full w-full object-contain transition-opacity duration-200 group-hover/thumb:opacity-95"
                 />
               </div>
-              <span className="block truncate border-t border-white/[0.06] px-1.5 py-1 text-[10px] text-ink-muted transition-colors group-hover/thumb:text-ink-primary">
+              <span className="block truncate border-t border-white/[0.06] px-2 py-1 text-xs text-ink-muted transition-colors group-hover/thumb:text-ink-primary">
                 {screenshot.title}
               </span>
             </button>

@@ -47,7 +47,7 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <a
                 href="#proyectos"
-                className="inline-flex items-center gap-2 rounded-lg bg-ink-primary px-5 py-3 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink-primary px-5 py-3 text-sm font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
               >
                 <span>Explorar proyectos</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function HeroSection() {
 
               <a
                 href="#contacto"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-surface px-5 py-3 text-sm font-medium text-ink-primary transition-colors duration-200 hover:border-white/28 hover:bg-surface-hover focus-visible:border-accent/60 focus-visible:bg-surface-hover"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/14 bg-surface px-5 py-3 text-sm font-medium text-ink-primary transition-colors duration-200 hover:border-white/28 hover:bg-surface-hover focus-visible:border-accent/60 focus-visible:bg-surface-hover"
               >
                 <Mail className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
                 <span>Contactar</span>
@@ -71,7 +71,7 @@ export function HeroSection() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-md border border-white/[0.1] bg-surface/80 px-3.5 py-2 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/45 hover:bg-surface-hover hover:text-ink-primary focus-visible:border-accent/60 focus-visible:bg-surface-hover focus-visible:text-ink-primary"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-md border border-white/[0.1] bg-surface/80 px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/45 hover:bg-surface-hover hover:text-ink-primary focus-visible:border-accent/60 focus-visible:bg-surface-hover focus-visible:text-ink-primary"
                   >
                     <SocialChannelIcon id={link.id} />
                     <span>{link.label}</span>
@@ -91,7 +91,7 @@ export function HeroSection() {
             <div className="bg-grid-subtle relative overflow-hidden rounded-xl border border-white/[0.09] bg-surface p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-6">
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-ink-muted uppercase">
+                  <p className="font-mono text-xs tracking-[0.14em] text-ink-muted uppercase">
                     Perfil técnico
                   </p>
                   <p className="mt-1.5 text-sm font-medium text-ink-primary">
@@ -108,7 +108,7 @@ export function HeroSection() {
 
               <div className="mt-6 space-y-5">
                 <div className="space-y-2.5">
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                  <p className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                     Áreas de enfoque
                   </p>
                   <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
@@ -129,7 +129,7 @@ export function HeroSection() {
 
                 <div className="border-t border-white/[0.08] pt-5">
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+                    <span className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                       Proyectos destacados
                     </span>
                     <Layers className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
@@ -139,13 +139,13 @@ export function HeroSection() {
                       <Link
                         key={project.slug}
                         href={`/proyectos/${project.slug}`}
-                        className="group flex items-center justify-between rounded-md border border-white/[0.06] bg-canvas/50 px-3 py-2.5 transition-colors hover:border-white/[0.16] hover:bg-surface-hover"
+                        className="group flex min-h-11 items-center justify-between rounded-md border border-white/[0.06] bg-canvas/50 px-3.5 py-2.5 transition-colors hover:border-white/[0.16] hover:bg-surface-hover"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] text-accent">
+                          <span className="font-mono text-xs text-accent">
                             {project.indexLabel}
                           </span>
-                          <span className="text-xs font-medium text-ink-primary">
+                          <span className="text-sm font-medium text-ink-primary">
                             {project.shortName}
                           </span>
                         </div>

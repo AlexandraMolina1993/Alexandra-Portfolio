@@ -53,7 +53,11 @@ export default function HomePage() {
     <div className="flex min-h-dvh flex-col bg-canvas text-ink-primary">
       <Navbar />
 
-      <main id="contenido-principal" className="flex-1">
+      <main
+        id="contenido-principal"
+        tabIndex={-1}
+        className="flex-1 focus:outline-none"
+      >
         <HeroSection />
         <AboutSection />
         <TechnologiesSection />

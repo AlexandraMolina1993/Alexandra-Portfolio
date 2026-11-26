@@ -22,7 +22,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       screenshots={project.screenshots}
     >
       <article
-        className={`group flex flex-col justify-between rounded-xl border transition-colors duration-200 ${
+        className={`group flex min-w-0 flex-col justify-between rounded-xl border transition-colors duration-200 ${
           isPipeline
             ? "border-accent/20 bg-surface hover:border-accent/35"
             : "border-white/[0.09] bg-surface-elevated/80 hover:border-white/[0.18]"
@@ -64,10 +64,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {/* Arquitectura y capacidades clave */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+              <h4 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                 Arquitectura y alcance funcional
               </h4>
-              <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
+              <p className="text-sm leading-relaxed text-ink-secondary">
                 {project.architectureSummary}
               </p>
             </div>
@@ -91,7 +91,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
           {/* Stack tecnológico */}
           <div className="space-y-2.5">
-            <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+            <h4 className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
               Stack tecnológico
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -106,7 +106,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex flex-wrap items-center gap-2.5 border-t border-white/[0.07] px-6 py-4 sm:px-8">
           <Link
             href={`/proyectos/${project.slug}`}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink-primary px-4 py-2 text-xs font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ink-primary px-4 py-2.5 text-xs font-semibold text-canvas transition-colors duration-200 hover:bg-white focus-visible:bg-white"
           >
             <span>Ver caso de estudio</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-accent/35 bg-accent/10 px-3.5 py-2 text-xs font-semibold text-ink-primary transition-colors duration-200 hover:border-accent/60 hover:bg-accent/20 hover:text-white focus-visible:border-accent focus-visible:bg-accent/20 focus-visible:text-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent/35 bg-accent/10 px-4 py-2.5 text-xs font-semibold text-ink-primary transition-colors duration-200 hover:border-accent/60 hover:bg-accent/20 hover:text-white focus-visible:border-accent focus-visible:bg-accent/20 focus-visible:text-white"
             >
               <Globe className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               <span>Ver demo</span>
@@ -131,7 +131,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               />
             </a>
           ) : (
-            <span className="font-mono text-[11px] text-ink-muted">
+            <span className="font-mono text-xs text-ink-muted">
               {project.demoPlaceholder}
             </span>
           )}
@@ -141,7 +141,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               href={project.repositoryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/14 bg-canvas/80 px-3.5 py-2 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-white/30 hover:bg-surface-hover hover:text-white focus-visible:border-accent focus-visible:bg-surface-hover focus-visible:text-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/14 bg-canvas/80 px-4 py-2.5 text-xs font-medium text-ink-primary transition-colors duration-200 hover:border-white/30 hover:bg-surface-hover hover:text-white focus-visible:border-accent focus-visible:bg-surface-hover focus-visible:text-white"
             >
               <FolderGit2
                 className="h-3.5 w-3.5 text-ink-secondary"

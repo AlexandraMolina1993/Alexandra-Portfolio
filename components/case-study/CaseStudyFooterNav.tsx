@@ -35,6 +35,11 @@ export function CaseStudyFooterNav({
                 Accedé a la demostración operativa o inspeccioná la estructura
                 del repositorio en GitHub.
               </p>
+              {currentCaseStudy.demoAccessNote ? (
+                <p className="text-xs leading-relaxed text-ink-muted">
+                  {currentCaseStudy.demoAccessNote}
+                </p>
+              ) : null}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">

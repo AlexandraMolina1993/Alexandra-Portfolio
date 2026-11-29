@@ -28,6 +28,9 @@ export function EducationSection() {
                 <h3 className="text-xl font-semibold tracking-tight text-ink-primary sm:text-2xl">
                   {EDUCATION_CONTENT.title}
                 </h3>
+                <p className="font-mono text-xs tracking-wide text-accent sm:text-sm">
+                  {EDUCATION_CONTENT.institution}
+                </p>
                 <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
                   {EDUCATION_CONTENT.summary}
                 </p>

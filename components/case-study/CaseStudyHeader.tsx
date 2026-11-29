@@ -107,6 +107,12 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
                   </a>
                 ) : null}
               </div>
+
+              {caseStudy.demoAccessNote ? (
+                <p className="max-w-2xl text-xs leading-relaxed text-ink-muted">
+                  {caseStudy.demoAccessNote}
+                </p>
+              ) : null}
             </div>
 
             {/* Tarjeta lateral de contexto verificado */}

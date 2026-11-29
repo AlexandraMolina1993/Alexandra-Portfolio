@@ -19,6 +19,13 @@ export interface CaseStudyWorkflowStep {
   detail: string;
 }
 
+export interface CaseStudyProcessingStage {
+  step: string;
+  role: string;
+  title: string;
+  detail: string;
+}
+
 export interface CaseStudyFeatureGroup {
   title: string;
   badge?: string;
@@ -98,7 +105,9 @@ export interface CaseStudyData {
   contextShortLabel: string;
   demoStatus: string;
   demoUrl: string;
+  demoAccessNote: string;
   repositoryUrl: string;
+  galleryNote?: string;
   seo: {
     title: string;
     description: string;
@@ -124,6 +133,12 @@ export interface CaseStudyData {
     approach: string;
     generalOperation: string;
     proposalValue: string;
+    processingFlow?: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      stages: readonly CaseStudyProcessingStage[];
+    };
     workflowSteps: readonly CaseStudyWorkflowStep[];
   };
   features: {
@@ -182,7 +197,11 @@ const PERITOIA_CASE_STUDY: CaseStudyData = {
   contextShortLabel: "Proyecto individual · Ingeniería de Software",
   demoStatus: "Demo operativa en línea",
   demoUrl: "https://perito-ia.vercel.app",
+  demoAccessNote:
+    "Entorno de demostración: el acceso a los paneles por rol requiere autenticación; los nombres y expedientes visibles son ficticios.",
   repositoryUrl: "https://github.com/AlexandraMolina1993/PeritoIA",
+  galleryNote:
+    "Las capturas disponibles en el portfolio corresponden a los paneles iniciales por rol y acceso autenticado con datos ficticios de demostración. El procesamiento interno de análisis IA, motor de 6 reglas y emisión de informes PDF está documentado en las secciones técnicas anteriores y disponible para inspección en el código fuente del repositorio.",
   seo: {
     title: "PeritoIA — Caso de estudio técnico",
     description:
@@ -267,6 +286,49 @@ const PERITOIA_CASE_STUDY: CaseStudyData = {
       "El asegurado registra el siniestro y adjunta evidencias; el administrador supervisa el catálogo y asigna el caso; el analista ejecuta los análisis asistidos por Gemini o el orquestador supervisado, revisa la propuesta emitida por el motor de seis reglas, la confirma o rechaza con criterio profesional y genera el informe PDF técnico respaldado por un registro inmutable.",
     proposalValue:
       "La propuesta demuestra cómo integrar IA generativa en un dominio técnico sensible sin perder control, previsibilidad ni trazabilidad: cada pieza tiene un límite claro, los archivos se protegen en buckets privados y ninguna acción crítica se ejecuta sin validación humana.",
+    processingFlow: {
+      eyebrow: "Complementariedad técnica · De la entrada al informe",
+      title: "Cómo se articulan la IA asistiva, el motor de seis reglas y la validación humana",
+      description:
+        "Cada etapa cumple un rol delimitado: Google Gemini interpreta evidencias multimodales, el motor determinístico evalúa reglas de negocio sin llamar al LLM y el analista conserva siempre la decisión final.",
+      stages: [
+        {
+          step: "01",
+          role: "Entradas del expediente",
+          title: "Datos estructurados y evidencias",
+          detail:
+            "Recibe datos del asegurado, vehículo, póliza y coberturas, el relato textual del siniestro y fotografías o documentos cargados en almacenamiento privado.",
+        },
+        {
+          step: "02",
+          role: "IA asistiva · Gemini",
+          title: "Interpretación multimodal",
+          detail:
+            "Extrae observaciones de relato, fotos y documentos, señala posibles inconsistencias y consolida un resumen estructurado bajo un orquestador de ciclos finitos.",
+        },
+        {
+          step: "03",
+          role: "Lógica determinística",
+          title: "Motor de seis reglas priorizadas",
+          detail:
+            "Evalúa en orden estricto —sin invocar al LLM— suficiencia de datos, inconsistencias críticas, consistencia de póliza, revisión humana, completitud y continuidad.",
+        },
+        {
+          step: "04",
+          role: "Human-in-the-Loop",
+          title: "Confirmación humana obligatoria",
+          detail:
+            "El flujo se detiene ante cualquier propuesta de acción: el analista revisa los fundamentos y confirma o rechaza explícitamente el cambio de estado.",
+        },
+        {
+          step: "05",
+          role: "Salidas verificables",
+          title: "Trazabilidad e informe PDF",
+          detail:
+            "Registra la decisión en un log inmutable de solo inserción y genera el informe técnico pericial en PDF resguardado en bucket privado.",
+        },
+      ],
+    },
     workflowSteps: [
       {
         step: "01",
@@ -401,7 +463,7 @@ const PERITOIA_CASE_STUDY: CaseStudyData = {
             title: "Evaluación por prioridad (6 reglas)",
             tag: "Determinístico",
             detail:
-              "Evalúa insuficiencia de información, inconsistencias críticas, consistencia de póliza, exigencia de revisión humana, completitud del caso y continuidad del análisis.",
+              "Sin invocar al LLM, aplica en orden estricto 6 reglas sobre el expediente y los análisis previos: (1) insuficiencia de información, (2) inconsistencias críticas, (3) consistencia de póliza, (4) exigencia de revisión humana, (5) completitud del caso y (6) continuidad del análisis.",
           },
           {
             title: "Confirmación humana obligatoria",
@@ -674,7 +736,11 @@ const SALITA_FELIZ_CASE_STUDY: CaseStudyData = {
   contextShortLabel: "Práctica Profesionalizante · Sistema de Salud",
   demoStatus: "Demo operativa en línea",
   demoUrl: "https://salita-feliz.vercel.app/",
+  demoAccessNote:
+    "Entorno de demostración: el panel administrativo requiere autenticación (la verificación de carnets por QR es pública); los registros visibles son ficticios.",
   repositoryUrl: "https://github.com/AlexandraMolina1993/Salita-Feliz",
+  galleryNote:
+    "Las capturas reflejan pantallas reales del entorno de demostración con datos ficticios de prueba (no corresponden a pacientes reales ni a estadísticas epidemiológicas oficiales).",
   seo: {
     title: "Salita Feliz — Caso de estudio técnico",
     description:
@@ -759,6 +825,42 @@ const SALITA_FELIZ_CASE_STUDY: CaseStudyData = {
       "Desde el panel administrativo se gestionan pacientes, enfermeros, vacunas y turnos. Al completarse un turno, una función RPC transaccional en PostgreSQL registra la vacunación y asienta el movimiento de consumo en el ledger de stock. A partir de esos datos, el sistema habilita el carnet digital con QR verificable, alimenta los cuatro reportes PDF y ejecuta las tres tareas programadas mediante Vercel Cron.",
     proposalValue:
       "Salita Feliz integra en una misma solución prácticas de integridad transaccional en base de datos, generación documental verificable, visualización epidemiológica y automatizaciones periódicas con un uso acotado y transparente de IA generativa.",
+    processingFlow: {
+      eyebrow: "Separación de responsabilidades técnicas",
+      title: "Distinción entre transacciones, reglas, cálculos matemáticos e IA generativa",
+      description:
+        "Cada capa del sistema utiliza el mecanismo técnico más adecuado y verificable, evitando delegar lógica crítica o determinística a modelos generativos.",
+      stages: [
+        {
+          step: "01",
+          role: "Transacción PostgreSQL",
+          title: "Operación diaria y ledger RPC",
+          detail:
+            "Gestiona pacientes, enfermeros, vacunas y turnos; al registrar una dosis, una función RPC descuenta el stock de forma atómica sobre el ledger de movimientos.",
+        },
+        {
+          step: "02",
+          role: "Automatizaciones programadas",
+          title: "Tres tareas con Vercel Cron",
+          detail:
+            "Orquesta ejecuciones periódicas sin intervención manual para recordatorios de turnos, seguimiento de cobertura de stock y avisos del calendario preventivo.",
+        },
+        {
+          step: "03",
+          role: "Reglas y cálculos exactos",
+          title: "Lógica determinística y matemática",
+          detail:
+            "El calendario preventivo evalúa hitos por edad mediante reglas explícitas, y la proyección de días de stock se calcula matemáticamente sobre el consumo del ledger.",
+        },
+        {
+          step: "04",
+          role: "IA generativa acotada + salidas",
+          title: "Redacción asistida, QR y 4 PDFs",
+          detail:
+            "Google Gemini asiste únicamente en redactar mensajes y alertas a partir de datos ya calculados; las salidas verificables incluyen carnet QR público y 4 reportes PDF.",
+        },
+      ],
+    },
     workflowSteps: [
       {
         step: "01",
@@ -870,7 +972,7 @@ const SALITA_FELIZ_CASE_STUDY: CaseStudyData = {
           },
         ],
         footnote:
-          "Aclaración técnica: estos tres procesos son automatizaciones programadas, no agentes autónomos de IA. El calendario preventivo aplica reglas determinísticas, la autonomía de stock se calcula matemáticamente y Gemini asiste en la redacción de determinadas comunicaciones.",
+          "Aclaración técnica: aunque en la interfaz de demostración el módulo de monitoreo exhibe el encabezado visual «Auditoría & Monitoreo de Agentes IA», estos tres procesos son automatizaciones programadas con Vercel Cron y no agentes autónomos de IA. El calendario preventivo aplica reglas determinísticas, la autonomía de stock se calcula matemáticamente y Gemini asiste únicamente en la redacción de determinadas comunicaciones.",
       },
       {
         eyebrow: "Vigilancia y documentación descargable",

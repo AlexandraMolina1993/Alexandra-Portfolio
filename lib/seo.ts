@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CASE_STUDIES } from "@/data/case-studies";
+import { CASE_STUDIES, type CaseStudySlug } from "@/data/case-studies";
 import type { ProjectScreenshot } from "@/data/projects";
 
 /**
@@ -144,6 +144,39 @@ export const HOME_OG_IMAGE_ASSET = {
   height: 630,
   alt: "Portfolio profesional de Alexandra Gabriela Molina, Desarrolladora de Software, con vistas reales de los proyectos PeritoIA y Salita Feliz",
 } as const;
+
+/**
+ * Imágenes Open Graph / Twitter Card dedicadas (`1200×630`, 1.90:1) para cada caso de estudio.
+ * Conservan intactas las capturas reales originales en `public/images/projects/` y añaden
+ * encuadre editorial coherente con `og-image.png` y aclaración de datos ficticios de demostración.
+ */
+export const CASE_STUDY_OG_IMAGE_ASSETS: Record<
+  CaseStudySlug,
+  Pick<ProjectScreenshot, "src" | "width" | "height" | "alt">
+> = {
+  peritoia: {
+    src: "/images/og-peritoia.png",
+    width: 1200,
+    height: 630,
+    alt: "Caso de estudio de PeritoIA en el portfolio de Alexandra Gabriela Molina: panel principal del rol administrador con datos ficticios de demostración",
+  },
+  "salita-feliz": {
+    src: "/images/og-salita-feliz.png",
+    width: 1200,
+    height: 630,
+    alt: "Caso de estudio de Salita Feliz en el portfolio de Alexandra Gabriela Molina: panel de control general del sistema de vacunación con datos ficticios de demostración",
+  },
+};
+
+/**
+ * Resuelve la imagen social dedicada de un caso de estudio a URL absoluta únicamente
+ * cuando existe un dominio público configurado en `NEXT_PUBLIC_SITE_URL`.
+ */
+export function getCaseStudySocialImage(
+  slug: CaseStudySlug
+): SocialImageDescriptor | undefined {
+  return buildSocialImage(CASE_STUDY_OG_IMAGE_ASSETS[slug]);
+}
 
 /**
  * Construye el descriptor de imagen Open Graph / Twitter con URL absoluta únicamente

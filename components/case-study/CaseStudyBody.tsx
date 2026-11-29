@@ -251,6 +251,52 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
             </article>
           </div>
 
+          {caseStudy.solution.processingFlow ? (
+            <div className="rounded-xl border border-accent/20 bg-surface-elevated/80 p-5 sm:p-6">
+              <div className="max-w-3xl space-y-1.5">
+                <p className="font-mono text-xs tracking-[0.12em] text-accent uppercase">
+                  {caseStudy.solution.processingFlow.eyebrow}
+                </p>
+                <h3 className="text-base font-semibold tracking-tight text-ink-primary sm:text-lg">
+                  {caseStudy.solution.processingFlow.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-ink-secondary">
+                  {caseStudy.solution.processingFlow.description}
+                </p>
+              </div>
+
+              <ol
+                className={`mt-5 grid gap-3.5 sm:grid-cols-2 ${
+                  caseStudy.solution.processingFlow.stages.length === 4
+                    ? "xl:grid-cols-4"
+                    : "lg:grid-cols-3"
+                }`}
+              >
+                {caseStudy.solution.processingFlow.stages.map((stage) => (
+                  <li
+                    key={stage.step}
+                    className="min-w-0 rounded-lg border border-white/[0.08] bg-canvas/80 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-accent">
+                        Etapa {stage.step}
+                      </span>
+                      <span className="rounded border border-white/[0.09] bg-surface px-2 py-0.5 font-mono text-xs text-ink-muted">
+                        {stage.role}
+                      </span>
+                    </div>
+                    <h4 className="mt-2 text-sm font-semibold text-ink-primary">
+                      {stage.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                      {stage.detail}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
           <div className="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
             <div className="mb-5 flex items-center gap-2.5">
               <Workflow
@@ -804,6 +850,7 @@ export function CaseStudyBody({ caseStudy }: CaseStudyBodyProps) {
         <CaseStudyGallery
           projectName={caseStudy.shortName}
           screenshots={caseStudy.screenshots}
+          note={caseStudy.galleryNote}
         />
       </section>
     </div>

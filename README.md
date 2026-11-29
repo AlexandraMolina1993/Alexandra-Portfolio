@@ -41,7 +41,7 @@ Portfolio profesional de **Alexandra Gabriela Molina** (**Desarrolladora de Soft
 │   ├── projects.ts                  # Fichas de proyectos y metadatos de capturas reales
 │   └── case-studies.ts              # Contenido técnico de los casos de estudio
 ├── lib/
-│   └── seo.ts                       # Configuración SEO centralizada y soporte para dominio futuro
+│   └── seo.ts                       # Configuración SEO centralizada y dominio público
 ├── public/
 │   ├── images/
 │   │   ├── og-image.png             # Imagen Open Graph 1200×630 para la portada
@@ -62,7 +62,7 @@ Portfolio profesional de **Alexandra Gabriela Molina** (**Desarrolladora de Soft
 - `/` — Página principal (presentación profesional, enfoque técnico, tecnologías, proyectos destacados, formación y contacto).
 - `/proyectos/peritoia` — Caso de estudio técnico de **PeritoIA** (*Plataforma Integral de Evaluación de Siniestros Vehiculares asistida por IA*).
 - `/proyectos/salita-feliz` — Caso de estudio técnico de **Salita Feliz** (*Sistema Integral de Gestión de Vacunación*).
-- `/sitemap.xml` — Sitemap XML nativo (en modo provisional hasta definir dominio público).
+- `/sitemap.xml` — Sitemap XML nativo con las rutas públicas verificadas.
 - `/robots.txt` — Directivas de rastreo nativas.
 - Cualquier ruta inexistente — Página `404` personalizada (`app/not-found.tsx`).
 
@@ -92,9 +92,11 @@ Abrir en el navegador: `http://localhost:3000`
 | `npm run build` | Genera la compilación de producción |
 | `npm run start` | Inicia la aplicación compilada en modo producción |
 
-## Configuración SEO Provisional
+## Publicación y Configuración SEO
 
-El proyecto **aún no cuenta con un dominio público definitivo ni se encuentra publicado**. Toda la lógica de origen público está centralizada en `lib/seo.ts`:
+El portfolio se encuentra publicado en producción en: **https://alexandra-portfolio-roan.vercel.app/**
 
-- Mientras no se configure la variable de entorno pública `NEXT_PUBLIC_SITE_URL` (ver plantilla sin credenciales en [`.env.example`](.env.example)), el sitio omite `metadataBase`, `canonical`, URLs absolutas en imágenes sociales, entradas de `/sitemap.xml` y la línea `Sitemap:` en `/robots.txt`, evitando exponer `localhost` o dominios ficticios.
-- Al confirmar un dominio definitivo con HTTPS, basta configurar `NEXT_PUBLIC_SITE_URL` en producción para activar automáticamente `metadataBase`, las URLs canónicas, `/sitemap.xml`, `/robots.txt` y las tarjetas sociales (incluyendo `public/images/og-image.png` para la portada). La referencia detallada de la configuración provisional está documentada en [`docs/seo-configuracion-provisional.md`](docs/seo-configuracion-provisional.md).
+Toda la lógica de origen público y metadatos está centralizada en `lib/seo.ts`:
+
+- En producción (Vercel), la variable de entorno pública `NEXT_PUBLIC_SITE_URL` activa automáticamente `metadataBase`, las URLs canónicas, `/sitemap.xml`, `/robots.txt` y las tarjetas Open Graph / Twitter Cards.
+- En desarrollo local, si `NEXT_PUBLIC_SITE_URL` no está definida (ver plantilla sin credenciales en [`.env.example`](.env.example)), el sitio opera en modo provisional seguro omitiendo URLs absolutas, evitando exponer `localhost` o dominios ficticios. La referencia técnica de este mecanismo está documentada en [`docs/seo-configuracion-provisional.md`](docs/seo-configuracion-provisional.md).

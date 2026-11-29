@@ -65,15 +65,16 @@ export const TECHNOLOGY_CATEGORIES: readonly TechCategory[] = [
     description: "Persistencia relacional, autenticación y almacenamiento de archivos.",
     items: [
       { name: "PostgreSQL" },
-      { name: "Supabase", context: "Database, Auth & Storage" },
+      { name: "Supabase", context: "Auth, Storage & Realtime" },
     ],
   },
   {
     id: "tools",
     title: "Herramientas y metodologías",
-    description: "Control de versiones, verificación técnica y prácticas de diseño de software.",
+    description: "Control de versiones, automatización programada, verificación técnica y prácticas de diseño de software.",
     items: [
       { name: "Git" },
+      { name: "Vercel Cron", context: "Tareas programadas" },
       { name: "Vitest" },
       { name: "Supertest" },
       { name: "ESLint" },

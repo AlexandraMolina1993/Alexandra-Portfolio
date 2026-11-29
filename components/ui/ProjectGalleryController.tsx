@@ -95,7 +95,7 @@ export function ProjectGalleryTriggerButton({
     <button
       type="button"
       onClick={(event) => gallery?.openGallery(0, event.currentTarget)}
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/12 bg-surface px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/45 hover:bg-surface-hover hover:text-ink-primary focus-visible:border-accent focus-visible:text-ink-primary sm:ml-auto"
+      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/12 bg-surface px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-accent/45 hover:bg-surface-hover hover:text-ink-primary focus-visible:border-accent focus-visible:text-ink-primary"
     >
       <Images className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
       <span>Galería ({screenshotCount})</span>

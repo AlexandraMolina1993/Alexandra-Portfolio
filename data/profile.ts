@@ -36,6 +36,12 @@ export const SITE_IDENTITY = {
   fullName: "Alexandra Gabriela Molina",
   professionalTitle: "Técnico Superior en Desarrollo de Software",
   presentation: "Desarrolladora de Software",
+  profilePhoto: {
+    src: "/images/foto_perfil.png",
+    width: 1254,
+    height: 1254,
+    alt: "Fotografía profesional de Alexandra Gabriela Molina, Desarrolladora de Software",
+  },
   metadataDescription:
     "Portfolio profesional de Alexandra Gabriela Molina, Desarrolladora de Software y Técnico Superior en Desarrollo de Software. Proyectos full-stack, arquitectura de software e integración aplicada de inteligencia artificial.",
   shortBio:
@@ -98,6 +104,7 @@ export const EDUCATION_CONTENT = {
   eyebrow: "Formación académica",
   sectionTitle: "Título profesional y base técnica",
   title: SITE_IDENTITY.professionalTitle,
+  institution: "Instituto Superior Villa del Rosario",
   summary:
     "Formación técnica superior completa orientada al ciclo integral de desarrollo de aplicaciones: relevamiento y análisis de requerimientos, diseño de arquitecturas web, programación frontend y backend, modelado de bases de datos e implementación de proyectos reales.",
   statusNote: "Título obtenido · Nivel Técnico Superior",

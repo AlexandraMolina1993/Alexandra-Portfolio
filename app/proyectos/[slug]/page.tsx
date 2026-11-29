@@ -17,6 +17,7 @@ import {
   buildAbsoluteUrl,
   buildCanonicalAlternates,
   buildSocialImage,
+  getCaseStudySocialImage,
   SITE_LOCALE,
 } from "@/lib/seo";
 
@@ -52,7 +53,9 @@ export async function generateMetadata({
   const fullTitle = `${caseStudy.seo.title} | ${SITE_IDENTITY.fullName}`;
   const canonicalUrl = buildAbsoluteUrl(routePath);
   const alternates = buildCanonicalAlternates(routePath);
-  const socialImage = buildSocialImage(caseStudy.screenshots[0]);
+  const socialImage =
+    getCaseStudySocialImage(caseStudy.slug) ??
+    buildSocialImage(caseStudy.screenshots[0]);
 
   return {
     title: caseStudy.seo.title,

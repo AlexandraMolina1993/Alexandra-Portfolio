@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Layers, Mail } from "lucide-react";
 import { Container } from "@/components/layout/Container";
@@ -86,24 +87,32 @@ export function HeroSection() {
             ) : null}
           </div>
 
-          {/* Composición tipográfica arquitectónica (sin fotografía personal inventada) */}
+          {/* Tarjeta de perfil técnico con fotografía profesional */}
           <div className="animate-fade-up-delay lg:col-span-5">
             <div className="bg-grid-subtle relative overflow-hidden rounded-xl border border-white/[0.09] bg-surface p-6 sm:p-8">
-              <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-6">
-                <div>
-                  <p className="font-mono text-xs tracking-[0.14em] text-ink-muted uppercase">
+              <div className="flex items-center gap-4 border-b border-white/[0.08] pb-6 sm:gap-5">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-accent/30 bg-canvas/80 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-28 sm:w-28">
+                  <Image
+                    src={SITE_IDENTITY.profilePhoto.src}
+                    alt={SITE_IDENTITY.profilePhoto.alt}
+                    width={SITE_IDENTITY.profilePhoto.width}
+                    height={SITE_IDENTITY.profilePhoto.height}
+                    priority
+                    sizes="(max-width: 640px) 96px, 112px"
+                    className="h-full w-full rounded-full object-cover object-center"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <p className="font-mono text-xs tracking-[0.14em] text-accent uppercase">
                     Perfil técnico
                   </p>
-                  <p className="mt-1.5 text-sm font-medium text-ink-primary">
+                  <p className="text-base font-semibold tracking-tight text-ink-primary">
+                    {SITE_IDENTITY.fullName}
+                  </p>
+                  <p className="text-xs leading-snug text-ink-secondary">
                     Software &amp; Arquitectura Web
                   </p>
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="select-none font-mono text-3xl font-semibold tracking-tight text-white/[0.14]"
-                >
-                  {SITE_IDENTITY.initials}
-                </span>
               </div>
 
               <div className="mt-6 space-y-5">

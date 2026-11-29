@@ -9,11 +9,13 @@ import type { ProjectScreenshot } from "@/data/projects";
 interface CaseStudyGalleryProps {
   projectName: string;
   screenshots: readonly ProjectScreenshot[];
+  note?: string;
 }
 
 export function CaseStudyGallery({
   projectName,
   screenshots,
+  note,
 }: CaseStudyGalleryProps) {
   const [galleryState, setGalleryState] = useState<{
     index: number;
@@ -56,6 +58,12 @@ export function CaseStudyGallery({
             <span>Abrir visor completo ({screenshots.length})</span>
           </button>
         </div>
+
+        {note ? (
+          <p className="rounded-lg border border-white/[0.07] bg-canvas/75 px-4 py-3 text-xs leading-relaxed text-ink-muted">
+            {note}
+          </p>
+        ) : null}
 
         <div className="grid gap-5 sm:grid-cols-2">
           {screenshots.map((shot, index) => (

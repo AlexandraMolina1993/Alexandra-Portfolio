@@ -35,6 +35,7 @@ export interface ProjectData {
    */
   repositoryUrl: string | null;
   demoUrl: string | null;
+  demoAccessNote: string;
   repositoryPlaceholder: string;
   demoPlaceholder: string;
 }
@@ -95,7 +96,7 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
         title: "Dashboard del administrador",
         alt: "Panel principal del rol administrador en PeritoIA con accesos rápidos a gestión de siniestros, asegurados, vehículos, pólizas y catálogo de coberturas",
         caption:
-          "Panel del administrador para supervisar siniestros y gestionar asegurados, vehículos, pólizas y catálogo de coberturas.",
+          "Panel del administrador para supervisar siniestros y gestionar asegurados, vehículos, pólizas y catálogo de coberturas (datos ficticios de demostración).",
         width: 1552,
         height: 827,
       },
@@ -104,7 +105,7 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
         title: "Dashboard del asegurado",
         alt: "Panel principal del rol asegurado en PeritoIA con accesos rápidos para denunciar siniestros, consultar siniestros, perfil personal, vehículos y pólizas",
         caption:
-          "Panel del asegurado para iniciar denuncias de siniestros y consultar sus vehículos, pólizas y expedientes.",
+          "Panel del asegurado para iniciar denuncias de siniestros y consultar sus vehículos, pólizas y expedientes (datos ficticios de demostración).",
         width: 1535,
         height: 851,
       },
@@ -113,7 +114,7 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
         title: "Dashboard del analista",
         alt: "Panel principal del rol analista en PeritoIA con acceso a casos asignados y consulta del catálogo de coberturas activas",
         caption:
-          "Panel del analista orientado a la revisión de casos asignados y consulta del catálogo de coberturas activas.",
+          "Panel del analista orientado a la revisión de casos asignados y consulta del catálogo de coberturas activas (datos ficticios de demostración).",
         width: 1547,
         height: 617,
       },
@@ -129,6 +130,8 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
     ],
     repositoryUrl: "https://github.com/AlexandraMolina1993/PeritoIA",
     demoUrl: "https://perito-ia.vercel.app",
+    demoAccessNote:
+      "Demo de proyecto: los paneles operativos requieren autenticación y los datos visibles son ficticios de demostración.",
     repositoryPlaceholder: "Repositorio GitHub pendiente de vinculación",
     demoPlaceholder: "Demo no publicada",
   },
@@ -137,40 +140,42 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
     indexLabel: "02",
     shortName: "Salita Feliz",
     fullName: "Salita Feliz — Sistema Integral de Gestión de Vacunación.",
-    category: "Sistema Administrativo · Salud & IA",
+    category: "Sistema de Gestión · Salud y Automatización",
     visualVariant: "modular-grid",
     description:
-      "Aplicación web diseñada para un usuario administrador con el objetivo de centralizar la gestión operativa de un centro de vacunación. Integra la gestión administrativa de pacientes y vacunación, un panel de indicadores, reportes epidemiológicos y automatizaciones programadas con asistencia de IA generativa.",
+      "Aplicación web diseñada para centralizar la gestión operativa de un vacunatorio: administración de pacientes, enfermeros, vacunas y turnos, inventario trazable por ledger con descuento transaccional, carnet digital verificable por QR, reportes epidemiológicos en PDF y automatizaciones programadas con asistencia acotada de IA generativa.",
     stack: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Supabase",
+      "PostgreSQL",
+      "Vercel Cron",
       "Google Gemini",
     ],
     architectureSummary:
-      "Arquitectura web unificada en Next.js para gestión centralizada desde un entorno administrador, con persistencia en Supabase, cálculo de cobertura y consumo para la previsión de stock, y automatizaciones programadas con asistencia de IA generativa.",
+      "Arquitectura web unificada en Next.js 16 y Supabase con ledger de stock respaldado por RPC transaccional en PostgreSQL, verificación pública de carnets por QR, exportación de cuatro reportes PDF y tres tareas programadas con Vercel Cron (reglas determinísticas, cálculos matemáticos y redacción asistida por IA).",
     architectureHighlights: [
       {
-        label: "Gestión administrativa de pacientes",
+        label: "Gestión operativa y registro de dosis",
         detail:
-          "Alta, búsqueda y administración centralizada de fichas e historial de pacientes desde el panel del administrador.",
+          "Administración de pacientes, personal de enfermería, catálogo de vacunas, turnos y registro de vacunaciones desde un entorno centralizado.",
       },
       {
-        label: "Gestión de vacunación",
+        label: "Inventario ledger y descuento transaccional",
         detail:
-          "Organización de vacunas, turnos y registro de personal de enfermería dentro del mismo entorno administrativo.",
+          "Control de existencias basado en movimientos y descuento atómico de dosis mediante función RPC en PostgreSQL al registrar cada aplicación.",
       },
       {
-        label: "Panel de indicadores y reportes epidemiológicos",
+        label: "Carnet digital QR y reportes PDF",
         detail:
-          "Indicadores operativos en el panel principal y reportes comparativos de cobertura vacunal por cohorte etaria frente a referencias regionales.",
+          "Emisión de carnet con verificación pública mediante código QR y generación de cuatro informes exportables en PDF con comparativas por cohorte.",
       },
       {
-        label: "Automatizaciones programadas y monitoreo",
+        label: "Automatizaciones programadas (Vercel Cron)",
         detail:
-          "Procesos programados mediante reglas determinísticas para el calendario preventivo, cálculo de cobertura y consumo para la previsión de stock, y generación asistida de mensajes y alertas para recordatorios de turnos.",
+          "Tres procesos periódicos que separan reglas determinísticas (calendario preventivo), cálculos matemáticos (proyección de stock) y redacción asistida por IA en mensajes y alertas.",
       },
     ],
     screenshots: [
@@ -231,6 +236,8 @@ export const FEATURED_PROJECTS: readonly ProjectData[] = [
     ],
     repositoryUrl: "https://github.com/AlexandraMolina1993/Salita-Feliz",
     demoUrl: "https://salita-feliz.vercel.app/",
+    demoAccessNote:
+      "Demo de proyecto: el panel administrativo requiere autenticación (la verificación de carnets por QR es pública) y los datos visibles son ficticios de demostración.",
     repositoryPlaceholder: "Repositorio GitHub pendiente de vinculación",
     demoPlaceholder: "Demo no publicada",
   },

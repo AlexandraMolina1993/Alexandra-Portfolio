@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const DEFAULT_TITLE = `${SITE_IDENTITY.fullName} | ${SITE_IDENTITY.presentation}`;
+const DEFAULT_TITLE = SITE_IDENTITY.metadataTitle;
 const SITE_HOME_URL = buildAbsoluteUrl("/");
 
 export const metadata: Metadata = {

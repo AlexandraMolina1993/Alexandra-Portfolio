@@ -1,10 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Layers, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Layers, Mail } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SocialChannelIcon } from "@/components/ui/SocialChannelIcon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { CONFIRMED_SOCIAL_LINKS, SITE_IDENTITY } from "@/data/profile";
+import {
+  CONFIRMED_SOCIAL_LINKS,
+  CV_DOCUMENT,
+  SITE_IDENTITY,
+} from "@/data/profile";
 import { FEATURED_PROJECTS } from "@/data/projects";
 
 export function HeroSection() {
@@ -30,7 +34,7 @@ export function HeroSection() {
                 >
                   {SITE_IDENTITY.fullName}
                 </h1>
-                <p className="font-mono text-sm tracking-wide text-accent sm:text-base">
+                <p className="font-mono text-sm tracking-[0.12em] text-accent sm:text-base">
                   {SITE_IDENTITY.professionalTitle}
                 </p>
               </div>
@@ -52,6 +56,16 @@ export function HeroSection() {
               >
                 <span>Explorar proyectos</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={CV_DOCUMENT.href}
+                download={CV_DOCUMENT.fileName}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent/35 bg-accent/10 px-5 py-3 text-sm font-medium text-ink-primary transition-colors duration-200 hover:border-accent/60 hover:bg-accent/15 focus-visible:border-accent/70 focus-visible:bg-accent/15"
+              >
+                <Download className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span>{CV_DOCUMENT.label}</span>
+                <span className="sr-only"> (archivo PDF)</span>
               </a>
 
               <a

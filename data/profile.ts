@@ -3,6 +3,18 @@ export interface NavItem {
   href: string;
 }
 
+export interface CvDocument {
+  label: string;
+  href: string;
+  fileName: string;
+}
+
+export const CV_DOCUMENT: CvDocument = {
+  label: "Descargar CV",
+  href: "/documents/Alexandra-Gabriela-Molina-CV.pdf",
+  fileName: "Alexandra-Gabriela-Molina-CV.pdf",
+};
+
 export interface ContactChannel {
   id: "linkedin" | "github" | "email";
   label: string;
@@ -34,16 +46,19 @@ export interface EducationHighlight {
 export const SITE_IDENTITY = {
   initials: "AM",
   fullName: "Alexandra Gabriela Molina",
-  professionalTitle: "Técnico Superior en Desarrollo de Software",
-  presentation: "Desarrolladora de Software",
+  presentation: "DESARROLLO DE SOFTWARE",
+  professionalTitle: "FULL STACK DEVELOPER",
+  academicDegree: "Técnico Superior en Desarrollo de Software",
   profilePhoto: {
     src: "/images/foto_perfil.png",
     width: 1254,
     height: 1254,
-    alt: "Fotografía profesional de Alexandra Gabriela Molina, Desarrolladora de Software",
+    alt: "Fotografía profesional de Alexandra Gabriela Molina — Desarrollo de Software, Full Stack Developer",
   },
+  metadataTitle:
+    "Alexandra Gabriela Molina | Desarrollo de Software · Full Stack Developer",
   metadataDescription:
-    "Portfolio profesional de Alexandra Gabriela Molina, Desarrolladora de Software y Técnico Superior en Desarrollo de Software. Proyectos full-stack, arquitectura de software e integración aplicada de inteligencia artificial.",
+    "Portfolio profesional de Alexandra Gabriela Molina. Desarrollo de Software · Full Stack Developer. Proyectos full-stack, arquitectura de software e integración aplicada de inteligencia artificial.",
   shortBio:
     "Desarrollo aplicaciones web full-stack con foco en arquitectura de software, análisis de problemas complejos e integración práctica de inteligencia artificial bajo supervisión humana.",
   heroTagline:
@@ -69,7 +84,7 @@ export const ABOUT_CONTENT = {
   eyebrow: "Sobre mí",
   title: "Enfoque técnico orientado a la claridad estructural",
   paragraphs: [
-    "Soy Técnico Superior en Desarrollo de Software y Desarrolladora de Software, enfocada en comprender cada problema desde su lógica de negocio antes de traducirlo en código. Construyo aplicaciones mantenibles, comprensibles y bien organizadas tanto en el frontend como en el backend.",
+    "Soy Full Stack Developer con formación en desarrollo de software, enfocada en comprender cada problema desde su lógica de negocio antes de traducirlo en código. Construyo aplicaciones mantenibles, comprensibles y bien organizadas tanto en el frontend como en el backend.",
     "En mis proyectos aplico separación por capas, tipado estricto, modelado relacional y validación de datos, integrando herramientas de inteligencia artificial de manera responsable como apoyo al criterio humano y a reglas determinísticas.",
   ],
   pillars: [
@@ -102,12 +117,12 @@ export const ABOUT_CONTENT = {
 
 export const EDUCATION_CONTENT = {
   eyebrow: "Formación académica",
-  sectionTitle: "Título profesional y base técnica",
-  title: SITE_IDENTITY.professionalTitle,
+  sectionTitle: "Formación técnica superior y base académica",
+  title: SITE_IDENTITY.academicDegree,
   institution: "Instituto Superior Villa del Rosario",
   summary:
-    "Formación técnica superior completa orientada al ciclo integral de desarrollo de aplicaciones: relevamiento y análisis de requerimientos, diseño de arquitecturas web, programación frontend y backend, modelado de bases de datos e implementación de proyectos reales.",
-  statusNote: "Título obtenido · Nivel Técnico Superior",
+    "Cursado completo de la carrera orientada al ciclo integral de desarrollo de aplicaciones: relevamiento y análisis de requerimientos, diseño de arquitecturas web, programación frontend y backend, modelado de bases de datos e implementación de proyectos reales.",
+  statusNote: "Cursado completo",
   highlights: [
     {
       area: "Análisis y diseño de sistemas",

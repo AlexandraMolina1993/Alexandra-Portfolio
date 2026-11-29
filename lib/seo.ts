@@ -142,7 +142,7 @@ export const HOME_OG_IMAGE_ASSET = {
   src: "/images/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Portfolio profesional de Alexandra Gabriela Molina, Desarrolladora de Software, con vistas reales de los proyectos PeritoIA y Salita Feliz",
+  alt: "Portfolio profesional de Alexandra Gabriela Molina — Desarrollo de Software, Full Stack Developer, con vistas reales de los proyectos PeritoIA y Salita Feliz",
 } as const;
 
 /**

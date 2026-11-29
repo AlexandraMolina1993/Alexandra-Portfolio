@@ -23,7 +23,7 @@ export function StatusBadge({
       className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs leading-snug tracking-wide ${toneClasses}`}
     >
       {showDot ? (
-        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${dotClasses}`} />
+        <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotClasses}`} />
       ) : null}
       {children}
     </span>

@@ -15,7 +15,7 @@ import {
   SITE_LOCALE,
 } from "@/lib/seo";
 
-const HOME_TITLE = `${SITE_IDENTITY.fullName} | ${SITE_IDENTITY.presentation}`;
+const HOME_TITLE = SITE_IDENTITY.metadataTitle;
 const HOME_URL = buildAbsoluteUrl("/");
 const HOME_ALTERNATES = buildCanonicalAlternates("/");
 
